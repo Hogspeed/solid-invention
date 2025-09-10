@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 Daily Focus</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    #quote {
+      font-size: 1.2em;
+      margin: 20px 0;
+      font-style: italic;
+      text-align: center;
+      max-width: 600px;
+    }
+    #timer {
+      font-size: 2em;
+      margin: 20px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #333;
+      color: #fff;
+    }
+    #tasks {
+      margin: 20px;
+      width: 300px;
+    }
+    input[type="text"] {
+      width: 70%;
+      padding: 5px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 5px 0;
+      background: #fff;
+      padding: 8px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 Daily Focus</h1>
+
+  <div id="quote">"Každý den je nová příležitost."</div>
+
+  <div id="timer">25:00</div>
+  <button onclick="startTimer()">Start</button>
+  <button onclick="resetTimer()">Reset</button>
+
+  <div id="tasks">
+    <h2>Úkoly na dnes</h2>
+    <input type="text" id="taskInput" placeholder="Nový úkol">
+    <button onclick="addTask()">Přidat</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <footer>
+    <p>💡 Soustřeď se na to důležité!</p>
+  </footer>
+
+  <script>
+    // Citáty
+    const quotes = [
+      "Úspěch je součet malých snah opakovaných každý den.",
+      "Každý den je nová příležitost.",
+      "Tvá budoucnost závisí na tom, co děláš dnes.",
+      "Nenech včerejšek zabrat příliš z dneška."
+    ];
+    document.getElementById("quote").innerText = quotes[Math.floor(Math.random() * quotes.length)];
+
+    // Timer
+    let timer;
+    let timeLeft = 25 * 60;
+
+    function updateTimerDisplay() {
+      let minutes = Math.floor(timeLeft / 60);
+      let seconds = timeLeft % 60;
+      document.getElementById("timer").innerText = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+    }
+
+    function startTimer() {
+      if (timer) return;
+      timer = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timer);
+          timer = null;
+          alert("Čas vypršel! Dobrá práce!");
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = null;
+      timeLeft = 25 * 60;
+      updateTimerDisplay();
+    }
+
+    updateTimerDisplay();
+
+    // Úkoly
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      if (input.value.trim() === "") return;
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${input.value}</span> <button onclick="this.parentElement.remove()">X</button>`;
+      document.getElementById("taskList").appendChild(li);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
